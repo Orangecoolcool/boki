@@ -1,0 +1,120 @@
+﻿/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // Ghibli nature palette
+        forest: '#4A7C59',
+        forestDeep: '#2D5A3D',
+        moss: '#8FBC8F',
+        meadow: '#C8E6C9',
+        ghibliSky: '#A8D8EA',
+        ghibliSkyDeep: '#7BB3CC',
+        sunlight: '#F4D03F',
+        warmAmber: '#E8A940',
+        cream: '#FFF8E7',
+        paper: '#F5ECD7',
+        ink: '#3E3232',
+        bark: '#6B4F4F',
+        // Mono-no-aware melancholy palette
+        monoNavy: '#1A1C3B',
+        monoDeep: '#111328',
+        monoSurface: '#23264A',
+        monoLavender: '#B8B8E8',
+        monoTeal: '#6BA3A8',
+        monoGold: '#D4A76A',
+        monoText: '#D5D5ED',
+        monoMuted: '#8A8AB0',
+        monoWisp: '#4A4A7A',
+      },
+      fontFamily: {
+        pixel: ['"Press Start 2P"', 'cursive'],
+        anime: ['"M PLUS Rounded 1c"', 'sans-serif'],
+        mono: ['"Fira Code"', 'monospace'],
+      },
+      animation: {
+        float: 'float 3s ease-in-out infinite',
+        twinkle: 'twinkle 2s ease-in-out infinite',
+        'slide-up': 'slideUp 0.6s ease-out',
+        'fade-in': 'fadeIn 0.8s ease-out',
+        'bounce-slow': 'bounce 2s ease-in-out infinite',
+        sway: 'sway 4s ease-in-out infinite',
+        glowPulse: 'glowPulse 3s ease-in-out infinite',
+        rain: 'rain 1s linear infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        twinkle: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.3' },
+        },
+        slideUp: {
+          '0%': { transform: 'translateY(30px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        sway: {
+          '0%, 100%': { transform: 'rotate(-1deg)' },
+          '50%': { transform: 'rotate(1deg)' },
+        },
+        glowPulse: {
+          '0%, 100%': { boxShadow: '0 0 15px rgba(168, 216, 234, 0.3)' },
+          '50%': { boxShadow: '0 0 30px rgba(168, 216, 234, 0.6)' },
+        },
+      },
+    },
+  },
+  plugins: [require('daisyui'), require('@tailwindcss/typography')],
+  daisyui: {
+    themes: [
+      {
+        ghibli: {
+          'primary': '#4A7C59',
+          'primary-content': '#FFF8E7',
+          'secondary': '#A8D8EA',
+          'secondary-content': '#3E3232',
+          'accent': '#F4D03F',
+          'accent-content': '#3E3232',
+          'neutral': '#6B4F4F',
+          'neutral-content': '#FFF8E7',
+          'base-100': '#FFF8E7',
+          'base-200': '#F5ECD7',
+          'base-300': '#E8DCC8',
+          'base-content': '#3E3232',
+          'info': '#A8D8EA',
+          'success': '#8FBC8F',
+          'warning': '#E8A940',
+          'error': '#D4735A',
+        },
+      },
+      {
+        'mono-no-aware': {
+          'primary': '#B8B8E8',
+          'primary-content': '#111328',
+          'secondary': '#6BA3A8',
+          'secondary-content': '#111328',
+          'accent': '#D4A76A',
+          'accent-content': '#111328',
+          'neutral': '#23264A',
+          'neutral-content': '#D5D5ED',
+          'base-100': '#111328',
+          'base-200': '#1A1C3B',
+          'base-300': '#23264A',
+          'base-content': '#D5D5ED',
+          'info': '#6BA3A8',
+          'success': '#8FBC8F',
+          'warning': '#D4A76A',
+          'error': '#D4735A',
+        },
+      },
+    ],
+  },
+}

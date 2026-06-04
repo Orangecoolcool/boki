@@ -1,0 +1,166 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=M+PLUS+Rounded+1c:wght@300;400;500;700;800&family=Fira+Code:wght@400;500&family=Noto+Serif+JP:wght@300;400;600&display=swap');
+@import 'nes.css/css/nes.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Global ===== */
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'M PLUS Rounded 1c', 'Noto Serif JP', sans-serif;
+  overflow-x: hidden;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+/* ---- Ghibli Light (default) ---- */
+[data-theme='ghibli'] body,
+body:not([data-theme="mono-no-aware"]):not([class*="mono-no-aware"]) {
+  background: linear-gradient(180deg, #E8F4F8 0%, #FFF8E7 30%, #F5ECD7 60%, #E8DCC8 100%);
+  background-attachment: fixed;
+  color: #3E3232;
+}
+
+/* ---- Mono-no-aware Dark ---- */
+[data-theme='mono-no-aware'] body {
+  background: linear-gradient(180deg, #111328 0%, #1A1C3B 30%, #23264A 60%, #1A1C3B 100%);
+  background-attachment: fixed;
+  color: #D5D5ED;
+}
+
+/* ===== Cloud Canvas (Ghibli) ===== */
+#cloud-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== Rain Canvas (Mono-no-aware) ===== */
+#rain-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: none;
+}
+[data-theme='mono-no-aware'] #rain-canvas {
+  display: block;
+}
+[data-theme='mono-no-aware'] #cloud-canvas {
+  display: none;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #F5ECD7; }
+[data-theme='mono-no-aware'] ::-webkit-scrollbar-track { background: #1A1C3B; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8FBC8F, #A8D8EA);
+  border-radius: 4px;
+}
+[data-theme='mono-no-aware'] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #B8B8E8, #6BA3A8);
+}
+
+/* ===== Glass Card ===== */
+.glass-card {
+  background: rgba(255, 248, 231, 0.65);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(74, 124, 89, 0.15);
+  border-radius: 16px;
+  transition: all 0.4s ease;
+}
+.glass-card:hover {
+  border-color: rgba(74, 124, 89, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(74, 124, 89, 0.1);
+}
+
+[data-theme='mono-no-aware'] .glass-card {
+  background: rgba(26, 28, 59, 0.7);
+  border-color: rgba(184, 184, 232, 0.12);
+}
+[data-theme='mono-no-aware'] .glass-card:hover {
+  border-color: rgba(184, 184, 232, 0.3);
+  box-shadow: 0 6px 24px rgba(184, 184, 232, 0.1);
+}
+
+/* ===== Neon / Glow Text ===== */
+.glow-text {
+  text-shadow: 0 0 8px rgba(74, 124, 89, 0.4), 0 0 20px rgba(168, 216, 234, 0.3);
+}
+[data-theme='mono-no-aware'] .glow-text {
+  text-shadow: 0 0 8px rgba(184, 184, 232, 0.4), 0 0 20px rgba(107, 163, 168, 0.3),
+               0 0 40px rgba(184, 184, 232, 0.15);
+}
+
+/* ===== Leaf Particles ===== */
+.leaf-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99;
+  animation: leafFall linear infinite;
+}
+
+@keyframes leafFall {
+  0%   { transform: translateY(-10vh) rotate(0deg) translateX(0px); opacity: 0.9; }
+  25%  { transform: translateY(25vh) rotate(90deg) translateX(30px); }
+  50%  { transform: translateY(50vh) rotate(180deg) translateX(-20px); opacity: 0.7; }
+  75%  { transform: translateY(75vh) rotate(270deg) translateX(15px); }
+  100% { transform: translateY(110vh) rotate(360deg) translateX(-10px); opacity: 0; }
+}
+
+/* ===== Gradient Border ===== */
+.gradient-border {
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #8FBC8F, #A8D8EA, #F4D03F);
+  padding: 2px;
+}
+.gradient-border > * {
+  border-radius: 14px;
+  background: #FFF8E7;
+}
+[data-theme='mono-no-aware'] .gradient-border {
+  background: linear-gradient(135deg, #B8B8E8, #6BA3A8, #D4A76A);
+}
+[data-theme='mono-no-aware'] .gradient-border > * {
+  background: #1A1C3B;
+}
+
+/* ===== NES Overrides ===== */
+.nes-btn {
+  font-family: 'Press Start 2P', cursive;
+  border-image-repeat: stretch;
+}
+.nes-container {
+  background: rgba(255, 248, 231, 0.6) !important;
+  border-image-repeat: stretch;
+}
+[data-theme='mono-no-aware'] .nes-container {
+  background: rgba(26, 28, 59, 0.7) !important;
+}
+
+/* ===== Page Transitions ===== */
+.page-enter-active { animation: fadeIn 0.5s ease-out; }
+.page-leave-active { animation: fadeIn 0.3s ease-in reverse; }
+
+/* ===== Theme Toggle ===== */
+.theme-toggle {
+  cursor: pointer;
+  transition: all 0.4s ease;
+  user-select: none;
+}
+.theme-toggle:hover {
+  filter: brightness(1.2);
+}
